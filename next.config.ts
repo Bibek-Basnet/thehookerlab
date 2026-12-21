@@ -2,13 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    unoptimized: true,
-    /* The admin can paste any https image URL, so allow every https host. */
+    // Remove global unoptimized: true, restore optimization capability
     remotePatterns: [{ protocol: "https", hostname: "**" }],
-    /* The site requests quality 85; Next 16 rejects unlisted qualities in production. */
     qualities: [75, 85],
+    // Optional: reduce redundant variants and lower cache write pressure
+    formats: ["image/webp"],
+    minimumCacheTTL: 2678400, // 31 days, for images that don't change often
   },
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
